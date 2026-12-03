@@ -27,6 +27,16 @@ insert into categories (slug, name, base_price_kes) values
   ('moving',           'Moving',           10000)
 on conflict (slug) do nothing;
 
+-- Field agents: people who sign up fundis (and customers) for a commission.
+create table if not exists field_agents (
+  id          uuid primary key default gen_random_uuid(),
+  full_name   text not null,
+  phone       text not null unique,          -- +2547XXXXXXXX
+  code        text not null unique,          -- short referral code, e.g. 'CERAS-7FQ2'
+  is_active   boolean not null default true,
+  created_at  timestamptz not null default now()
+);
+
 create table if not exists pros (
   id               uuid primary key default gen_random_uuid(),
   full_name        text not null,
@@ -38,9 +48,12 @@ create table if not exists pros (
   verified         boolean not null default false,   -- ID / KRA PIN / licence checked
   is_active        boolean not null default true,    -- false = suspended or left
   away_until       timestamptz,                      -- pro marked themselves unavailable
+  referred_by_agent uuid references field_agents(id),  -- the agent who signed this pro up
   last_active_at   timestamptz not null default now(),
   created_at       timestamptz not null default now()
 );
+alter table pros add column if not exists referred_by_agent uuid references field_agents(id);
+create index if not exists pros_referred_by on pros (referred_by_agent) where referred_by_agent is not null;
 create index if not exists pros_lat_lon on pros (lat, lon) where is_active;
 
 create table if not exists pro_services (
@@ -153,3 +166,16 @@ left join (
   join match_impressions mi using (request_id, pro_id)
   group by lr.pro_id
 ) resp on resp.pro_id = p.id;
+
+-- Per-agent counts used by the agent dashboard and for paying commission.
+create or replace view agent_stats as
+select
+  a.id as agent_id, a.full_name, a.phone, a.code, a.is_active, a.created_at,
+  count(p.id)::int                                             as pros_referred,
+  count(p.id) filter (where p.verified)::int                   as pros_verified,
+  count(distinct j.pro_id)::int                                as pros_with_job,
+  count(j.id)::int                                             as jobs_from_referred_pros
+from field_agents a
+left join pros p on p.referred_by_agent = a.id
+left join jobs j on j.pro_id = p.id and j.status = 'completed'
+group by a.id;
