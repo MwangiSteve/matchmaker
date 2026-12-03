@@ -22,8 +22,8 @@ import sys
 from common import CERAS_CONTEXT, ask_claude, get_client, load_leads
 
 SYSTEM = CERAS_CONTEXT + """
-You write first-contact WhatsApp messages from a Ceras representative to a BUSINESS
-(e.g. a property manager or serviced-apartment operator) that could use Ceras to get
+You write first-contact WhatsApp messages from a Ceracs representative to a BUSINESS
+(e.g. a property manager or serviced-apartment operator) that could use Ceracs to get
 vetted fundis for their buildings. Rules:
 - 2-4 short sentences, under 55 words. No emoji spam (one is fine).
 - Greet by company name, say who you are, the one clear benefit for THEM, one soft ask.
@@ -36,7 +36,7 @@ def template_message(lead) -> str:
     """Deterministic fallback used in --dry-run (no API call)."""
     where = f" around {lead.area}" if lead.area else ""
     return (
-        f"Hi {lead.company}, this is Ceras Technologies. We connect property teams"
+        f"Hi {lead.company}, this is Ceracs Technologies. We connect property teams"
         f"{where} with vetted, fast-responding fundis — plumbers, electricians, "
         f"cleaners and more — for tenant repairs and turnovers. Could I share how it "
         f"works, no cost to you?"

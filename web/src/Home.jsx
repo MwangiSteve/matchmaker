@@ -43,7 +43,7 @@ const STEPS = [
 
 const REASONS = [
   ['✓', 'Verified pros are marked', 'Pros who have shown us their ID carry a Verified badge, so you know who you are letting in.'],
-  ['★', 'Ratings from real jobs', 'Reviews come only from customers who hired the pro through Ceras.'],
+  ['★', 'Ratings from real jobs', 'Reviews come only from customers who hired the pro through Ceracs.'],
   ['⏱', 'Matched for reliability', 'Our matching learns who actually turns up, so dependable fundis rise to the top.'],
   ['📍', 'Real travel times', 'We account for Nairobi traffic, so “nearby” means a pro who can actually reach you.'],
 ];

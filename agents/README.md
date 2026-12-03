@@ -1,6 +1,6 @@
-# Ceras growth agents
+# Ceracs growth agents
 
-Small programs that help **Ceras Technologies** grow in Kenya. Each one does a
+Small programs that help **Ceracs Technologies** grow in Kenya. Each one does a
 focused growth job, thinks with Claude, and leaves the final send/decision to a
 human. They can run by hand, or on a schedule so they work on their own.
 

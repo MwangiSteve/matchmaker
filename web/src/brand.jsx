@@ -1,6 +1,6 @@
 // Shared brand pieces and helpers for every page.
-export const BRAND = 'Ceras';
-export const COMPANY = 'Ceras Technologies';
+export const BRAND = 'Ceracs';
+export const COMPANY = 'Ceracs Technologies';
 
 export const ICONS = {
   plumbing: '🚰', electrical: '💡', cleaning: '🧽', painting: '🎨',

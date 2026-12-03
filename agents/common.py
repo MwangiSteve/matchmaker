@@ -1,6 +1,6 @@
-"""Shared helpers for Ceras growth agents.
+"""Shared helpers for Ceracs growth agents.
 
-These agents help Ceras Technologies (a home-services marketplace in Nairobi)
+These agents help Ceracs Technologies (a home-services marketplace in Nairobi)
 grow. They are plain Python scripts: run them by hand, or on a schedule (cron)
 so they work on their own. Each agent can run in --dry-run mode with no API key,
 so you can see what it does before spending anything.
@@ -18,12 +18,12 @@ from dataclasses import dataclass, field
 
 MODEL = "claude-opus-5-5"
 
-# One place to describe Ceras to every agent, so messages stay on-brand.
+# One place to describe Ceracs to every agent, so messages stay on-brand.
 CERAS_CONTEXT = """\
-Ceras Technologies runs a marketplace in Nairobi, Kenya that connects customers
+Ceracs Technologies runs a marketplace in Nairobi, Kenya that connects customers
 with trusted, vetted local service professionals ("fundis"): plumbers, electricians,
 cleaners, painters, carpenters, appliance repair and movers. Customers post a job and
-get matched to the best-rated, fastest-responding pros nearby. Ceras handles the
+get matched to the best-rated, fastest-responding pros nearby. Ceracs handles the
 matching; the business pays nothing to be listed as a lead source.
 Tone: warm, direct, professional Kenyan English. Prices in KES. Keep it short.
 """

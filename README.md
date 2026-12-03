@@ -1,6 +1,6 @@
 # matchmaker
 
-**Ceras Technologies**: the matching engine behind Ceras.
+**Ceracs Technologies**: the matching engine behind Ceracs.
 
 
 Predictive matching for a home-services marketplace in Nairobi: given a customer request, rank the pros most likely to **respond**, **get hired** and **do the job well**.
@@ -73,7 +73,7 @@ await addReview(pool, { jobId, stars: 5 });
 
 ## Post a job screen (React + Express)
 
-`web/` has three pages: the **homepage** at `/` (search box, popular services, how it works, areas served, a section for pros), the customer's **"Post a job"** page at `/post`, and **pro sign-up** at `/join` (name, phone, services with usual prices, estate, travel distance). New pros start unverified and show as "New on Ceras" until you check their ID and set `verified = true`. Searching on the homepage, e.g. "leaking tap" or "maji" with an estate, opens `/post` with the service and estate already filled in. Both pages talk to the API in `node/server.js`. The Post a job flow: pick a service, describe the job, choose an estate (or share your location), choose when, set a budget, enter a phone number, then see the top 5 pros and hire one. The pro's phone number is shown only after hiring.
+`web/` has three pages: the **homepage** at `/` (search box, popular services, how it works, areas served, a section for pros), the customer's **"Post a job"** page at `/post`, and **pro sign-up** at `/join` (name, phone, services with usual prices, estate, travel distance). New pros start unverified and show as "New on Ceracs" until you check their ID and set `verified = true`. Searching on the homepage, e.g. "leaking tap" or "maji" with an estate, opens `/post` with the service and estate already filled in. Both pages talk to the API in `node/server.js`. The Post a job flow: pick a service, describe the job, choose an estate (or share your location), choose when, set a budget, enter a phone number, then see the top 5 pros and hire one. The pro's phone number is shown only after hiring.
 
 ```bash
 python serve.py                                            # optional: ML model on :8765
